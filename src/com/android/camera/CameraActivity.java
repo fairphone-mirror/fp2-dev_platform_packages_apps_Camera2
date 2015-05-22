@@ -1811,7 +1811,7 @@ public class CameraActivity extends QuickActivity
         // Default is showing the preview, unless disabled by explicitly
         // starting an activity we want to return from to the filmstrip rather
         // than the preview.
-        mResetToPreviewOnResume = true;
+        mResetToPreviewOnResume = false;
 
         if (mLocalVideosObserver.isMediaDataChangedDuringPause()
                 || mLocalImagesObserver.isMediaDataChangedDuringPause()) {
