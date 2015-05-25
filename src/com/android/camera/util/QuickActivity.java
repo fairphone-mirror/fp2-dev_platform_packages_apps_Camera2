@@ -90,12 +90,24 @@ public abstract class QuickActivity extends Activity {
         logLifecycle("onNewIntent", false);
     }
 
+    protected void stopFlashLight() {
+        try {
+            Intent intent = new Intent("org.codeaurora.snapcam.action.CLOSE_FLASHLIGHT");
+            intent.putExtra("camera_led", true);
+            sendBroadcast(intent);
+            Thread.sleep(500);
+        } catch (Exception e) {
+            // do nothing
+        }
+    }
+
     @Override
     protected final void onCreate(Bundle bundle) {
         logLifecycle("onCreate", true);
         Log.v(TAG, "Intent Action = " + getIntent().getAction());
         super.onCreate(bundle);
 
+        stopFlashLight();
         mMainHandler = new Handler(getMainLooper());
 
         onCreateTasks(bundle);
@@ -116,6 +128,7 @@ public abstract class QuickActivity extends Activity {
     @Override
     protected final void onResume() {
         logLifecycle("onResume", true);
+        stopFlashLight();
         mMainHandler.removeCallbacks(mOnResumeTasks);
         if (delayOnResumeOnStart() && !mCanceledResumeTasks) {
             mMainHandler.postDelayed(mOnResumeTasks, ON_RESUME_DELAY_MILLIS);
