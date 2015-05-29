@@ -471,7 +471,6 @@ public class PhotoModule
 
     private void initializeControlByIntent() {
         if (mIsImageCaptureIntent) {
-            mUI.hideIntentReviewImageView();
             mActivity.getCameraAppUI().transitionToIntentCaptureLayout();
             setupCaptureParams();
         }
